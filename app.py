@@ -1,49 +1,56 @@
 import streamlit as st
-from full_rag_pipeline import retrieve_chunks, generate_answer
+import requests
+
 st.title("RAG Document Q&A 🤖")
+
+# ---------------- UPLOAD ---------------- #
 
 uploaded_file = st.file_uploader("Upload your PDF", type="pdf")
 
-from full_rag_pipeline import process_document, store_in_db
-
 if uploaded_file is not None:
-    if "collection" not in st.session_state:
-        if st.button("Process Document"):
-            with st.spinner("Processing document..."):
-                chunks = process_document(uploaded_file)
-                collection = store_in_db(chunks)
+    if st.button("Process Document"):
+        with st.spinner("Uploading and processing..."):
+            files = {"file": uploaded_file}
 
-                st.session_state.collection = collection
+            response = requests.post(
+                "http://127.0.0.1:8000/upload",
+                files=files
+            )
 
-            st.success("Document processed successfully!")
-    else:
-        st.info("Document already processed ✅")
+            if response.status_code == 200:
+                st.success("Document processed successfully!")
+                st.session_state.processed = True
+            else:
+                st.error(response.json().get("detail", "Upload failed"))
 
-# Initialize chat history
+# ---------------- CHAT ---------------- #
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Display previous messages
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# Chat input
 query = st.chat_input("Ask a question")
 
 if query:
-    # Show user message
     st.session_state.messages.append({"role": "user", "content": query})
     with st.chat_message("user"):
         st.markdown(query)
 
-    # Generate response
-    if "collection" in st.session_state:
+    if "processed" in st.session_state:
         with st.spinner("Thinking..."):
-            chunks = retrieve_chunks(query, st.session_state.collection)
-            answer = generate_answer(query, chunks)
+            response = requests.post(
+                "http://127.0.0.1:8000/query",
+                json={"query": query}
+            )
 
-        # Show assistant response
+            if response.status_code == 200:
+                answer = response.json()["answer"]
+            else:
+                answer = response.json().get("detail", "Something went wrong")
+
         with st.chat_message("assistant"):
             st.markdown(answer)
 

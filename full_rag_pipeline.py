@@ -13,10 +13,9 @@ def chunk_text(text, chunk_size = 1500, overlap = 500):
 
 
 
-def load_pdf(file):
+def load_pdf(file_bytes):
     import pymupdf
-    
-    doc = pymupdf.open(stream=file.read(), filetype="pdf")
+    doc = pymupdf.open(stream=file_bytes, filetype="pdf")
     
     full_text = ""
     for page in doc:
@@ -25,8 +24,8 @@ def load_pdf(file):
     return full_text
 
 
-def process_document(file):
-    text = load_pdf(file)
+def process_document(file_bytes):
+    text = load_pdf(file_bytes)
     chunks = chunk_text(text)
     return chunks
 
