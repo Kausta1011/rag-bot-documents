@@ -4,3 +4,4 @@ chromadb
 pymupdf
 groq
 requests
+python-multipart
