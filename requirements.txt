@@ -1,4 +1,5 @@
-streamlit
+fastapi
+uvicorn
 chromadb
 pymupdf
 groq

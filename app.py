@@ -13,7 +13,7 @@ if uploaded_file is not None:
             files = {"file": uploaded_file}
 
             response = requests.post(
-                "http://127.0.0.1:8000/upload",
+                "https://rag-bot-documents.onrender.com/upload",
                 files=files
             )
 
@@ -42,7 +42,7 @@ if query:
     if "processed" in st.session_state:
         with st.spinner("Thinking..."):
             response = requests.post(
-                "http://127.0.0.1:8000/query",
+                "https://rag-bot-documents.onrender.com/query",
                 json={"query": query}
             )
 
