@@ -2,7 +2,7 @@
 
 **A production-ready, full-stack AI application** that enables users to upload PDF documents and receive accurate, context-aware answers using Retrieval-Augmented Generation (RAG).
 
-> Live Demo: [Frontend](https://rag-bot-documents-gi8h6occy68y3thvj7v3wi.streamlit.app) · [Backend API](https://rag-bot-documents.onrender.com)
+> Live Demo: [Frontend](https://rag-bot-documents-gi8h6occy68y3thvj7v3wi.streamlit.app) · [Backend API](https://rag-bot-documents.onrender.com/docs#/default)
 
 ---
 
